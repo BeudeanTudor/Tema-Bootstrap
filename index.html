@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description"
+    content="Asociația Mâini Unite sprijină copiii, tinerii și familiile prin activități educaționale, voluntariat și proiecte pentru comunitate.">
+  <meta name="author" content="Asociația Mâini Unite">
+
+  <title>Asociația Mâini Unite – Împreună pentru comunitate</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap&subset=latin-ext"
+    rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --culoare-principala: #0f766e;
+      --culoare-accent: #f59e0b;
+      --culoare-fundal: #f4f8f7;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 72px;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #263238;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .navbar {
+      background: var(--culoare-principala);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .navbar-brand i {
+      color: var(--culoare-accent);
+    }
+
+    .nav-link {
+      font-weight: 500;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus {
+      color: var(--culoare-accent) !important;
+    }
+
+    #carusel-ong .carousel-item img {
+      height: 480px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    #carusel-ong .carousel-caption {
+      background: rgba(0, 0, 0, .55);
+      border-radius: .75rem;
+      padding: .75rem 1rem;
+      bottom: 2rem;
+    }
+
+    #carusel-ong .carousel-caption h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    #carusel-ong .carousel-caption p {
+      margin-bottom: 0;
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
+    section h2 {
+      font-weight: 700;
+      color: var(--culoare-principala);
+      margin-bottom: .5rem;
+    }
+
+    section h2::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--culoare-accent);
+      border-radius: 2px;
+      margin-top: .5rem;
+    }
+
+    .text-center h2::after {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .fundal-deschis {
+      background: var(--culoare-fundal);
+    }
+
+    .imagine-despre {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 1rem;
+      box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .15);
+    }
+
+    .serviciu-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--culoare-principala);
+      color: #fff;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-oferta {
+      border: 0;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 .25rem 1rem rgba(0, 0, 0, .1);
+      transition: transform .2s;
+    }
+
+    .card-oferta:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-oferta img {
+      height: 180px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .pret {
+      font-weight: 600;
+      color: var(--culoare-principala);
+    }
+
+    .btn-ong {
+      background: var(--culoare-accent);
+      border-color: var(--culoare-accent);
+      color: #1f2937;
+      font-weight: 600;
+    }
+
+    .btn-ong:hover {
+      background: #d98a05;
+      border-color: #d98a05;
+      color: #111;
+    }
+
+    footer {
+      background: #0b3b37;
+      color: #d7e7e5;
+    }
+
+    footer a {
+      color: #d7e7e5;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--culoare-accent);
+    }
+
+    .social a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .12);
+      font-size: 1.2rem;
+      margin-right: .4rem;
+    }
+
+    .social a:hover {
+      background: var(--culoare-accent);
+      color: #111;
+    }
+
+    @media (max-width: 767.98px) {
+      #carusel-ong .carousel-item img {
+        height: 320px;
+      }
+
+      #carusel-ong .carousel-caption h2 {
+        font-size: 1.15rem;
+      }
+
+      #carusel-ong .carousel-caption p {
+        font-size: .85rem;
+      }
+
+      section {
+        padding: 3rem 0;
+      }
+
+      .imagine-despre {
+        height: 240px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MENIU DE NAVIGATIE -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-hands-clap-fill"></i> Mâini Unite
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#meniu-principal"
+        aria-controls="meniu-principal" aria-expanded="false" aria-label="Deschide meniul">
+
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="meniu-principal">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#despre">Despre noi</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#servicii">Servicii</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#oferte">Programe</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- HEADER: CARUSEL -->
+  <header>
+    <div id="carusel-ong" class="carousel slide" data-bs-ride="carousel"
+      aria-label="Galerie cu activitățile asociației">
+
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carusel-ong" data-bs-slide-to="0" class="active" aria-current="true"
+          aria-label="Slide 1"></button>
+
+        <button type="button" data-bs-target="#carusel-ong" data-bs-slide-to="1" aria-label="Slide 2"></button>
+
+        <button type="button" data-bs-target="#carusel-ong" data-bs-slide-to="2" aria-label="Slide 3"></button>
+
+        <button type="button" data-bs-target="#carusel-ong" data-bs-slide-to="3" aria-label="Slide 4"></button>
+
+        <button type="button" data-bs-target="#carusel-ong" data-bs-slide-to="4" aria-label="Slide 5"></button>
+      </div>
+
+      <div class="carousel-inner">
+
+        <div class="carousel-item active" data-bs-interval="5000">
+          <img src="img/volunteer.jpg"
+            alt="Grup de voluntari zâmbitori, în tricouri albastre, la o activitate în aer liber">
+
+          <div class="carousel-caption">
+            <h2>Voluntariatul începe cu tine</h2>
+            <p>Implică-te în activitățile noastre și ajută oamenii din jurul tău.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item" data-bs-interval="5000">
+          <img src="img/friendship.jpg" alt="Tineri așezați unul lângă altul, cu brațele pe umeri, privind spre munți">
+
+          <div class="carousel-caption">
+            <h2>O comunitate mai unită</h2>
+            <p>Ne bucurăm să aducem oamenii împreună prin proiectele noastre.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item" data-bs-interval="5000">
+          <img src="img/students-2.jpg" alt="Tineri studenți lucrând împreună la un proiect, în jurul unei mese">
+
+          <div class="carousel-caption">
+            <h2>Șanse mai bune prin educație</h2>
+            <p>Sprijinim elevii și tinerii care au nevoie de ajutor.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item" data-bs-interval="5000">
+          <img src="img/love.jpg" alt="Mâini unite formând o inimă roșie">
+
+          <div class="carousel-caption">
+            <h2>Orice ajutor contează</h2>
+            <p>Chiar și o contribuție mică poate face o diferență.</p>
+          </div>
+        </div>
+
+        <div class="carousel-item" data-bs-interval="5000">
+          <img src="img/team-3393037_1280.jpg" alt="Mai multe mâini ale unei echipe unite, strânse laolaltă">
+
+          <div class="carousel-caption">
+            <h2>Lucrăm împreună</h2>
+            <p>Prin colaborare putem duce mai multe proiecte la bun sfârșit.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#carusel-ong" data-bs-slide="prev">
+
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Înapoi</span>
+      </button>
+
+      <button class="carousel-control-next" type="button" data-bs-target="#carusel-ong" data-bs-slide="next">
+
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Înainte</span>
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SECTIUNEA 1: DESPRE NOI -->
+    <section id="despre">
+      <div class="container">
+
+        <div class="row align-items-center g-4 g-lg-5">
+
+          <div class="col-md-6">
+
+            <h2>Despre noi</h2>
+
+            <h3 class="h5 text-muted mb-3">
+              Cine suntem și ce facem
+            </h3>
+
+            <p>
+              Asociația Mâini Unite a fost înființată în 2015 de un grup de
+              prieteni care și-au dorit să ajute persoanele din jurul lor.
+              De atunci, am început să organizăm diferite activități și
+              proiecte prin care încercăm să venim în sprijinul comunității.
+            </p>
+
+            <h3 class="h5 mt-4">Misiunea noastră</h3>
+
+            <p>
+              Ne dorim să oferim mai multe oportunități copiilor și tinerilor
+              care nu au întotdeauna acces la resursele necesare. Organizăm
+              activități educaționale, strângeri de fonduri și acțiuni pentru
+              persoanele care au nevoie de sprijin.
+            </p>
+
+            <h3 class="h5 mt-4">Valorile noastre</h3>
+
+            <p>
+              Respectul, implicarea și responsabilitatea sunt lucrurile pe
+              care punem accent în activitatea noastră. Credem că fiecare
+              persoană poate contribui într-un fel și că orice ajutor contează.
+            </p>
+
+          </div>
+
+          <div class="col-md-6">
+            <img class="imagine-despre" src="img/actual-team-work.jpg"
+              alt="Voluntari ai asociației privind în sus, în tricouri albastre cu inscripția Volunteer">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTIUNEA 2: SERVICII -->
+    <section id="servicii" class="fundal-deschis">
+      <div class="container">
+
+        <div class="text-center mb-5">
+          <h2>Serviciile noastre</h2>
+          <p class="text-muted mb-0">
+            Câteva dintre activitățile prin care încercăm să ajutăm comunitatea.
+          </p>
+        </div>
+
+        <div class="row g-4 text-center">
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="serviciu-icon">
+              <i class="bi bi-mortarboard-fill"></i>
+            </div>
+
+            <h3 class="h5">Sprijin educațional</h3>
+
+            <p>
+              Oferim rechizite, materiale școlare și ajutor la învățat
+              copiilor care provin din familii cu posibilități reduse.
+            </p>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="serviciu-icon">
+              <i class="bi bi-people-fill"></i>
+            </div>
+
+            <h3 class="h5">Voluntariat și comunitate</h3>
+
+            <p>
+              Organizăm acțiuni de ecologizare, campanii de donare și
+              alte activități la care se pot alătura voluntarii.
+            </p>
+          </div>
+
+          <div class="col-12 col-md-12 col-lg-4">
+            <div class="serviciu-icon">
+              <i class="bi bi-lightbulb-fill"></i>
+            </div>
+
+            <h3 class="h5">Consiliere și ateliere</h3>
+
+            <p>
+              Organizăm ateliere de orientare în carieră, competențe digitale
+              și dezvoltare personală pentru tinerii interesați.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTIUNEA 3: PROGRAME -->
+    <section id="oferte">
+      <div class="container">
+
+        <div class="text-center mb-5">
+          <h2>Programele noastre</h2>
+          <p class="text-muted mb-0">
+            Prin aceste programe, oricine poate găsi o modalitate de a se implica.
+          </p>
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card card-oferta h-100">
+
+              <img src="img/volunteer-2055010.png" class="card-img-top"
+                alt="Voluntari zâmbind împreună în timpul unei activități">
+
+              <div class="card-body d-flex flex-column">
+
+                <h3 class="card-title h5">Program de voluntariat</h3>
+
+                <p class="card-text mb-1">Tip: activitate comunitară</p>
+
+                <p class="pret mb-2">Gratuit / lună</p>
+
+                <p class="card-text small text-muted">
+                  Participi la activitățile asociației și ajuți la organizarea
+                  proiectelor din comunitate.
+                </p>
+
+                <span class="badge text-bg-success align-self-start mt-auto">
+                  Locuri disponibile
+                </span>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card card-oferta h-100">
+
+              <img src="img/student.png" class="card-img-top"
+                alt="Studenți care învață împreună pe iarbă, cu laptopuri">
+
+              <div class="card-body d-flex flex-column">
+
+                <h3 class="card-title h5">Burse educaționale</h3>
+
+                <p class="card-text mb-1">Tip: sponsorizare elev</p>
+
+                <p class="pret mb-2">50 lei / lună</p>
+
+                <p class="card-text small text-muted">
+                  Contribui la cumpărarea rechizitelor și materialelor
+                  necesare pentru școală.
+                </p>
+
+                <span class="badge text-bg-warning align-self-start mt-auto">
+                  Ofertă specială
+                </span>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card card-oferta h-100">
+
+              <img src="img/event-planning.jpg" class="card-img-top"
+                alt="Facilitatoare scriind pe un panou alb în timpul unui atelier">
+
+              <div class="card-body d-flex flex-column">
+
+                <h3 class="card-title h5">Ateliere de dezvoltare</h3>
+
+                <p class="card-text mb-1">Tip: workshop de grup</p>
+
+                <p class="pret mb-2">30 lei / ședință</p>
+
+                <p class="card-text small text-muted">
+                  Activități practice prin care participanții pot învăța
+                  lucruri utile pentru viitor.
+                </p>
+
+                <span class="badge text-bg-primary align-self-start mt-auto">
+                  Înscrieri deschise
+                </span>
+
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card card-oferta h-100">
+
+              <img src="img/donate.jpg" class="card-img-top"
+                alt="Litere colorate care formează cuvântul Donate, ținute de mâini">
+
+              <div class="card-body d-flex flex-column">
+
+                <h3 class="card-title h5">Donație lunară</h3>
+
+                <p class="card-text mb-1">Tip: sprijin recurent</p>
+
+                <p class="pret mb-2">20 lei / lună</p>
+
+                <p class="card-text small text-muted">
+                  Donațiile sunt folosite pentru susținerea activităților
+                  și proiectelor asociației.
+                </p>
+
+                <span class="badge text-bg-danger align-self-start mt-auto">
+                  Campanie de iarnă
+                </span>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTIUNEA 4: CONTACT -->
+    <section id="contact" class="fundal-deschis">
+      <div class="container">
+
+        <div class="text-center mb-5">
+          <h2>Contact</h2>
+          <p class="text-muted mb-0">
+            Pentru întrebări sau informații despre activitățile noastre,
+            ne poți scrie folosind datele de mai jos.
+          </p>
+        </div>
+
+        <div class="row g-4">
+
+          <div class="col-12 col-md-6 col-lg-4">
+
+            <h3 class="h5">Date de contact</h3>
+
+            <p class="mb-2">
+              <i class="bi bi-geo-alt-fill text-success"></i>
+              Str. Libertății nr. 12, București
+            </p>
+
+            <p class="mb-2">
+              <i class="bi bi-telephone-fill text-success"></i>
+              <a href="tel:+40212345678">021 234 5678</a>
+            </p>
+
+            <p class="mb-2">
+              <i class="bi bi-envelope-fill text-success"></i>
+              <a href="mailto:contact@mainiunite.ro">contact@mainiunite.ro</a>
+            </p>
+
+            <h3 class="h5 mt-4">Program</h3>
+
+            <p class="mb-0">
+              Luni – Vineri: 09:00 – 17:00<br>
+              Sâmbătă: 10:00 – 14:00
+            </p>
+
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-3">
+
+            <h3 class="h5">Cum te poți implica</h3>
+
+            <p>
+              Dacă vrei să faci parte din echipa noastră, poți deveni
+              voluntar sau poți susține unul dintre proiectele asociației.
+              Orice ajutor este binevenit.
+            </p>
+
+            <p class="mb-0 small text-muted">
+              Cont donații: RO00 XXXX 0000 0000 0000 0000
+            </p>
+
+          </div>
+
+          <div class="col-12 col-lg-5">
+
+            <h3 class="h5">Trimite-ne un mesaj</h3>
+
+            <form action="mailto:contact@mainiunite.ro" method="post" enctype="text/plain">
+
+              <div class="row g-3">
+
+                <div class="col-12 col-sm-6">
+                  <label for="nume" class="form-label">Nume</label>
+                  <input type="text" class="form-control" id="nume" name="nume" required>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                  <label for="email" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+
+                <div class="col-12">
+                  <label for="mesaj" class="form-label">Mesaj</label>
+                  <textarea class="form-control" id="mesaj" name="mesaj" rows="4" required></textarea>
+                </div>
+
+                <div class="col-12">
+                  <button type="submit" class="btn btn-ong px-4">
+                    Trimite mesajul
+                  </button>
+                </div>
+
+              </div>
+            </form>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="pt-5 pb-3">
+    <div class="container">
+
+      <div class="row g-4">
+
+        <div class="col-12 col-md-4">
+
+          <h3 class="h5 text-white">
+            <i class="bi bi-hands-clap-fill text-warning"></i>
+            Mâini Unite
+          </h3>
+
+          <p class="small">
+            Asociația Mâini Unite organizează activități și proiecte
+            prin care încearcă să ajute comunitatea.
+          </p>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+          <h3 class="h5 text-white">Contact</h3>
+
+          <p class="small mb-1">
+            <i class="bi bi-geo-alt"></i>
+            Str. Libertății nr. 12, București
+          </p>
+
+          <p class="small mb-1">
+            <i class="bi bi-telephone"></i>
+            <a href="tel:+40212345678">021 234 5678</a>
+          </p>
+
+          <p class="small mb-0">
+            <i class="bi bi-envelope"></i>
+            <a href="mailto:contact@mainiunite.ro">
+              contact@mainiunite.ro
+            </a>
+          </p>
+
+        </div>
+
+        <div class="col-12 col-md-4">
+
+          <h3 class="h5 text-white">Urmărește-ne</h3>
+
+          <div class="social">
+
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <i class="bi bi-facebook"></i>
+            </a>
+
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <i class="bi bi-youtube"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <i class="bi bi-linkedin"></i>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <hr class="border-secondary mt-4">
+
+      <p class="text-center small mb-0">
+        &copy; 2026 Asociația Mâini Unite. Toate drepturile rezervate.
+      </p>
+
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
